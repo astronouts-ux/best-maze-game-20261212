@@ -1,0 +1,4 @@
+# Hand-in output from `MAKEFUN_OUTPUT_DIR=out node main.ts`
+out/
+node_modules/
+.DS_Store
