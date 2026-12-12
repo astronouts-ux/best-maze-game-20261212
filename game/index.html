@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embermap — Chart the Hollow</title>
+<meta name="description" content="Embermap: a lantern-lit maze game. Chart eight hollow chambers, gather star shards, dodge the wisps and find the glowing gate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161d38'/%3E%3Cpath d='M16 5 L25 16 L16 27 L7 16 Z' fill='%23ffb347'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23161d38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>EMBERMAP</h1>
+        <p>Chart the Hollow &mdash; a lantern maze</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run statistics">
+      <div class="chip"><span class="chip-label">Chamber</span><strong id="hud-level">1 / 8</strong></div>
+      <div class="chip"><span class="chip-label">Time</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="chip"><span class="chip-label">Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="chip"><span class="chip-label">Shards</span><strong id="hud-shards">&#9670; 0 / 3</strong></div>
+      <div class="chip chip-score"><span class="chip-label">Score</span><strong id="hud-score">0</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-card">
+      <canvas id="board" width="920" height="640" aria-label="Maze board"></canvas>
+      <div id="toast" hidden></div>
+
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">A lantern, a map, eight dark chambers</p>
+          <h2 id="overlay-title">Embermap</h2>
+          <p id="overlay-text">
+            You are the cartographer of the Hollow. Every corridor you walk is inked onto your
+            map in ember light. Gather the star shards, mind the wisps, and reach the glowing
+            gate before your lantern gutters.
+          </p>
+          <div id="overlay-stats" hidden></div>
+          <div id="level-grid" aria-label="Choose a chamber"></div>
+          <div id="overlay-actions">
+            <button id="btn-primary" class="btn btn-big" type="button">Begin charting</button>
+            <button id="btn-demo" class="btn" type="button">Watch the demo</button>
+          </div>
+          <p id="overlay-controls">
+            Move <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd>
+            or click a corridor &middot; <kbd>Space</kbd> break a cracked wall &middot; <kbd>H</kbd> hint &middot;
+            <kbd>R</kbd> restart &middot; <kbd>P</kbd> pause
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h3>Your map</h3>
+          <span id="map-percent">0% charted</span>
+        </div>
+        <canvas id="minimap" width="288" height="156" aria-label="Map of the explored maze"></canvas>
+        <div id="map-bar"><div id="map-bar-fill"></div></div>
+      </section>
+
+      <section class="panel" id="objective-panel">
+        <h3 id="objective-title">Chamber 1 &mdash; First Ember</h3>
+        <ul id="objective-list"></ul>
+        <p id="par-line"></p>
+      </section>
+
+      <section class="panel" id="tools-panel">
+        <h3>Lantern tools</h3>
+        <div id="tool-row">
+          <button id="btn-hint" class="btn" type="button">Hint <span id="hint-count"></span></button>
+          <button id="btn-break" class="btn" type="button">Break wall <span id="break-count"></span></button>
+          <button id="btn-restart" class="btn" type="button">Restart</button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-sound" class="btn" type="button">Sound on</button>
+          <button id="btn-menu" class="btn" type="button">Menu</button>
+        </div>
+        <ul id="legend">
+          <li><span class="swatch swatch-gate"></span> Gate &mdash; the way out</li>
+          <li><span class="swatch swatch-shard"></span> Star shard &mdash; +150</li>
+          <li><span class="swatch swatch-key"></span> Brass key &mdash; barred door</li>
+          <li><span class="swatch swatch-portal"></span> Tide ring &mdash; teleport</li>
+          <li><span class="swatch swatch-crack"></span> Cracked wall &mdash; break it</li>
+          <li><span class="swatch swatch-wisp"></span> Wisp &mdash; &minus;5 seconds</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>Arrows / WASD to walk &middot; click any corridor to pathfind there &middot; hold a direction to keep walking</span>
+    <span id="best-line"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
